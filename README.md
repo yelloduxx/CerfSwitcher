@@ -1,151 +1,28 @@
 # Cerf Switcher
 
 <p align="center">
-  <img src="icon.png" width="128" alt="Cerf Switcher icon">
+  <img src="icon.png" width="128" alt="Значок Cerf Switcher">
 </p>
 
 <p align="center">
-  <b>Wrong keyboard layout? Fix the last word with double Shift.</b><br>
   <b>Забыли сменить раскладку? Нажмите Shift дважды.</b><br>
   <code>ghbdtn,</code> → <code>привет,</code> · <code>руддщ</code> → <code>hello</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/yelloduxx/CerfSwitcher/releases/latest"><img src="https://img.shields.io/badge/Download_for_macOS-0071e3?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Download the latest release for macOS"></a>
   <a href="https://github.com/yelloduxx/CerfSwitcher/releases/latest"><img src="https://img.shields.io/badge/Скачать_для_macOS-0071e3?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Скачать последнюю версию для macOS"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/yelloduxx/CerfSwitcher/releases/latest"><img src="https://img.shields.io/github/v/release/yelloduxx/CerfSwitcher?style=flat-square" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/yelloduxx/CerfSwitcher?style=flat-square" alt="License"></a>
+  <a href="https://github.com/yelloduxx/CerfSwitcher/releases/latest"><img src="https://img.shields.io/github/v/release/yelloduxx/CerfSwitcher?style=flat-square" alt="Последний релиз"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/yelloduxx/CerfSwitcher?style=flat-square" alt="Лицензия"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue?style=flat-square" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Swift-6-orange?style=flat-square" alt="Swift 6">
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#русский">Русский</a>
+  <a href="#русский"><b>Русский</b></a> · <a href="#english">English</a>
 </p>
-
----
-
-## English
-
-Cerf Switcher is a free, open-source macOS menu-bar app for people who type in English and Russian. Fix the last word without selecting it, or turn on automatic conversion. Your typing stays on your Mac.
-
-### Why use Cerf Switcher?
-
-- **Keep typing in two languages.** Recent words help distinguish a Russian conjunction from an English letter. The same period key can mean punctuation or the Russian letter `ю`.
-- **Keep both spellings.** Add `here` or `руку` to the manual-only list. Double Shift still works, but neither direction becomes an automatic rule.
-- **Take your corrections with you.** Teach the app a project name once, then export your learned rules to another Mac.
-
-### Install on macOS 13 or later
-
-1. Open the [latest release](https://github.com/yelloduxx/CerfSwitcher/releases/latest) and download the **.dmg** under **Assets**. [Direct download: build 167](https://github.com/yelloduxx/CerfSwitcher/releases/download/v4.0.0-b167/CerfSwitcher-4.0.0-b167.dmg).
-2. Quit other layout switchers. Open the disk image, drag **CerfSwitcher.app** to **Applications**, then launch it.
-3. In **System Settings → Privacy & Security**, grant **Accessibility** to replace text and **Input Monitoring** to detect keystrokes.
-4. Try double Shift. For hands-free correction, enable **Automatic conversion** in **Settings → Overview**.
-
-Build 167 is locally signed, not notarized by Apple. If macOS blocks it, verify the download source before choosing **Open Anyway** in **Privacy & Security**.
-
-### Manual conversion
-
-| Action | Result |
-|---|---|
-| Type a word, tap **Shift** twice | The last word is converted |
-| Tap **Shift** twice again | The word switches back |
-| Select text, tap **Shift** twice | The selection is converted |
-
-The trigger is configurable. It can be Shift, Option, Command or Control, either side or only the right one, with a single or double tap. Manual conversion works with any two installed layouts.
-
-### Automatic conversion
-
-Turn it on in **Settings → Overview**. It is off by default.
-
-A word is checked only when you press Space, Enter or Tab, never in the middle of a word. The decoder compares the text you typed with the same keys in the other layout. It weighs:
-
-- word frequency;
-- English (SCOWL) and Russian (Hunspell) dictionaries;
-- character patterns;
-- the language of the surrounding phrase;
-- next-word statistics;
-- your own corrections.
-
-When the evidence is weak, it leaves the text alone. Some examples:
-
-- `ghbdtn,` → `привет,`
-- `ghbdtncnde.` → `приветствую` (the final `.` key is `ю`)
-- `b` → `и` in Russian text, but `plan B` stays
-- `ult` → `где`
-- `ашпьфб` → `figma` and `n/l/` → `т.д.` inside Russian text
-- `руку` and `here` stay, because both words are real
-
-Automatic conversion skips:
-
-- passwords and secure fields;
-- terminals, IDEs and password managers (an editable app list);
-- URLs, e-mail addresses and file paths;
-- code identifiers, camelCase and mixed-script words;
-- ALL-CAPS acronyms, unless the other reading is one in common use (`ЗК` → `PR`).
-
-### It learns from you
-
-- **Manual conversion teaches a word pair.** After you fix a word by hand, that word converts automatically the next time.
-- **Undo is negative feedback.** Undoing an automatic fix, or switching it back with double Shift, counts against that conversion.
-- **Your own words.** A word that no dictionary knows becomes part of your personal dictionary after you type it and keep it on three separate occasions. Examples are slang and project terms. Password fields, secure input and excluded apps are never counted.
-- **Backup and reset.** Learned words can be exported, imported or reset in **Settings → Advanced**.
-
-### Settings
-
-Open them from the menu-bar icon → **Settings** (⌘,).
-
-| Page | What it has |
-|---|---|
-| **Overview** | Permission status, automatic conversion, the layout flag at the cursor, per-app layout memory and launch at login. |
-| **Keyboard** | The trigger key, right-side-only, double tap and the layout pair. |
-| **Exceptions** | Apps where auto-conversion is off, words to never convert, and words to always convert. |
-| **Advanced** | Auto-conversion in apps without Accessibility (terminals, Electron), Remote Desktop mode (beta), learned-word backup and reset, and the debug log. |
-| **About** | Version, the GitHub link and update checks. |
-
-The menu-bar menu also lets you switch layouts directly. It has quick toggles for automatic conversion, the layout sound, the flag at the cursor, a monochrome icon and Remote Desktop mode.
-
-The interface comes in 16 languages. The new Settings window is fully translated into English and Russian. In the other languages its newer strings appear in English for now.
-
-### Build from source
-
-With Xcode Command Line Tools installed:
-
-```bash
-git clone https://github.com/yelloduxx/CerfSwitcher.git
-cd CerfSwitcher
-SIGN_ID="<your code-signing identity>" bash build_app.sh
-ditto CerfSwitcher.app /Applications/CerfSwitcher.app
-open /Applications/CerfSwitcher.app
-```
-
-The result is a universal app for Apple Silicon and Intel. Use the same signing identity for every update. macOS ties permissions to the signature, so a different identity makes you grant them again.
-
-**Coming from RuSwitcher Pro?** On first launch Cerf Switcher copies your settings, learned words and personal dictionary once. The old settings are left untouched. Quit the old app first, so that two switchers do not handle the same keys.
-
-### Privacy
-
-- No text leaves your Mac. There are no cloud models, statistics or analytics.
-- The only network request is the optional update check against this GitHub repository. You can turn it off in **About**.
-- Debug logs contain lengths and outcomes, never the words you type.
-
-### For developers
-
-```bash
-swift test
-python3 scripts/run_mixed_layout_event_stream_suite.py "path/to/corpus.tsv" --jobs 8
-```
-
-`AGENTS.md` has the engineering notes: architecture, event delivery, safety gates, test harnesses and the release procedure. `THIRD_PARTY_NOTICES.md` lists the data sources: Google Books n-grams, SCOWL, LibreOffice Hunspell, Tatoeba and wordfreq. The optional InputMethodKit companion (`build_input_method.sh`) needs an Apple-issued signing identity to run.
-
-### License
-
-Based on [RuSwitcher by rashn](https://github.com/rashn/RuSwitcher).
-
-[MIT](LICENSE). Third-party data keeps its own licenses; see `THIRD_PARTY_NOTICES.md`.
 
 ---
 
@@ -267,3 +144,126 @@ python3 scripts/run_mixed_layout_event_stream_suite.py "path/to/corpus.tsv" --jo
 В основе проекта лежит [RuSwitcher от rashn](https://github.com/rashn/RuSwitcher).
 
 [MIT](LICENSE). Сторонние данные распространяются по своим лицензиям, см. `THIRD_PARTY_NOTICES.md`.
+
+---
+
+## English
+
+<a href="https://github.com/yelloduxx/CerfSwitcher/releases/latest"><img src="https://img.shields.io/badge/Download_for_macOS-0071e3?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Download the latest release for macOS"></a>
+
+Cerf Switcher is a free, open-source macOS menu-bar app for people who type in English and Russian. Fix the last word without selecting it, or turn on automatic conversion. Your typing stays on your Mac.
+
+### Why use Cerf Switcher?
+
+- **Keep typing in two languages.** Recent words help distinguish a Russian conjunction from an English letter. The same period key can mean punctuation or the Russian letter `ю`.
+- **Keep both spellings.** Add `here` or `руку` to the manual-only list. Double Shift still works, but neither direction becomes an automatic rule.
+- **Take your corrections with you.** Teach the app a project name once, then export your learned rules to another Mac.
+
+### Install on macOS 13 or later
+
+1. Open the [latest release](https://github.com/yelloduxx/CerfSwitcher/releases/latest) and download the **.dmg** under **Assets**. [Direct download: build 167](https://github.com/yelloduxx/CerfSwitcher/releases/download/v4.0.0-b167/CerfSwitcher-4.0.0-b167.dmg).
+2. Quit other layout switchers. Open the disk image, drag **CerfSwitcher.app** to **Applications**, then launch it.
+3. In **System Settings → Privacy & Security**, grant **Accessibility** to replace text and **Input Monitoring** to detect keystrokes.
+4. Try double Shift. For hands-free correction, enable **Automatic conversion** in **Settings → Overview**.
+
+Build 167 is locally signed, not notarized by Apple. If macOS blocks it, verify the download source before choosing **Open Anyway** in **Privacy & Security**.
+
+### Manual conversion
+
+| Action | Result |
+|---|---|
+| Type a word, tap **Shift** twice | The last word is converted |
+| Tap **Shift** twice again | The word switches back |
+| Select text, tap **Shift** twice | The selection is converted |
+
+The trigger is configurable. It can be Shift, Option, Command or Control, either side or only the right one, with a single or double tap. Manual conversion works with any two installed layouts.
+
+### Automatic conversion
+
+Turn it on in **Settings → Overview**. It is off by default.
+
+A word is checked only when you press Space, Enter or Tab, never in the middle of a word. The decoder compares the text you typed with the same keys in the other layout. It weighs:
+
+- word frequency;
+- English (SCOWL) and Russian (Hunspell) dictionaries;
+- character patterns;
+- the language of the surrounding phrase;
+- next-word statistics;
+- your own corrections.
+
+When the evidence is weak, it leaves the text alone. Some examples:
+
+- `ghbdtn,` → `привет,`
+- `ghbdtncnde.` → `приветствую` (the final `.` key is `ю`)
+- `b` → `и` in Russian text, but `plan B` stays
+- `ult` → `где`
+- `ашпьфб` → `figma` and `n/l/` → `т.д.` inside Russian text
+- `руку` and `here` stay, because both words are real
+
+Automatic conversion skips:
+
+- passwords and secure fields;
+- terminals, IDEs and password managers (an editable app list);
+- URLs, e-mail addresses and file paths;
+- code identifiers, camelCase and mixed-script words;
+- ALL-CAPS acronyms, unless the other reading is one in common use (`ЗК` → `PR`).
+
+### It learns from you
+
+- **Manual conversion teaches a word pair.** After you fix a word by hand, that word converts automatically the next time.
+- **Undo is negative feedback.** Undoing an automatic fix, or switching it back with double Shift, counts against that conversion.
+- **Your own words.** A word that no dictionary knows becomes part of your personal dictionary after you type it and keep it on three separate occasions. Examples are slang and project terms. Password fields, secure input and excluded apps are never counted.
+- **Backup and reset.** Learned words can be exported, imported or reset in **Settings → Advanced**.
+
+### Settings
+
+Open them from the menu-bar icon → **Settings** (⌘,).
+
+| Page | What it has |
+|---|---|
+| **Overview** | Permission status, automatic conversion, the layout flag at the cursor, per-app layout memory and launch at login. |
+| **Keyboard** | The trigger key, right-side-only, double tap and the layout pair. |
+| **Exceptions** | Apps where auto-conversion is off, words to never convert, and words to always convert. |
+| **Advanced** | Auto-conversion in apps without Accessibility (terminals, Electron), Remote Desktop mode (beta), learned-word backup and reset, and the debug log. |
+| **About** | Version, the GitHub link and update checks. |
+
+The menu-bar menu also lets you switch layouts directly. It has quick toggles for automatic conversion, the layout sound, the flag at the cursor, a monochrome icon and Remote Desktop mode.
+
+The interface comes in 16 languages. The new Settings window is fully translated into English and Russian. In the other languages its newer strings appear in English for now.
+
+### Build from source
+
+With Xcode Command Line Tools installed:
+
+```bash
+git clone https://github.com/yelloduxx/CerfSwitcher.git
+cd CerfSwitcher
+SIGN_ID="<your code-signing identity>" bash build_app.sh
+ditto CerfSwitcher.app /Applications/CerfSwitcher.app
+open /Applications/CerfSwitcher.app
+```
+
+The result is a universal app for Apple Silicon and Intel. Use the same signing identity for every update. macOS ties permissions to the signature, so a different identity makes you grant them again.
+
+**Coming from RuSwitcher Pro?** On first launch Cerf Switcher copies your settings, learned words and personal dictionary once. The old settings are left untouched. Quit the old app first, so that two switchers do not handle the same keys.
+
+### Privacy
+
+- No text leaves your Mac. There are no cloud models, statistics or analytics.
+- The only network request is the optional update check against this GitHub repository. You can turn it off in **About**.
+- Debug logs contain lengths and outcomes, never the words you type.
+
+### For developers
+
+```bash
+swift test
+python3 scripts/run_mixed_layout_event_stream_suite.py "path/to/corpus.tsv" --jobs 8
+```
+
+`AGENTS.md` has the engineering notes: architecture, event delivery, safety gates, test harnesses and the release procedure. `THIRD_PARTY_NOTICES.md` lists the data sources: Google Books n-grams, SCOWL, LibreOffice Hunspell, Tatoeba and wordfreq. The optional InputMethodKit companion (`build_input_method.sh`) needs an Apple-issued signing identity to run.
+
+### License
+
+Based on [RuSwitcher by rashn](https://github.com/rashn/RuSwitcher).
+
+[MIT](LICENSE). Third-party data keeps its own licenses; see `THIRD_PARTY_NOTICES.md`.
